@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sắp xếp danh sách sản phẩm theo giá</title>
+    <style>
+        .product {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #fffaf0;
+        }
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f4f4;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+    <ul id="product-list">
+        </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm" required>
+        <input type="number" id="product-price" placeholder="Giá (VND)" required>
+        <button type="submit">Thêm Sản Phẩm</button>
+        <input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm">
+    </form>
+    <script>
+        const products = [
+            { id: 1, name: "Bánh Chưng", price: 150000 },
+            { id: 2, name: "Giò Lụa", price: 180000 },
+            { id: 3, name: "Cành Đào", price: 500000 },
+            { id: 4, name: "Mứt Tết", price: 120000 },
+            { id: 5, name: "Bao Lì Xì", price: 25000 },
+            { id: 6, name: "Dưa Hấu Tết", price: 80000 },
+        ];
+        const productList = document.getElementById('product-list');
+        const sortAscBtn = document.getElementById('sort-asc');
+        const sortDescBtn = document.getElementById('sort-desc');
+
+        function renderProducts(data) {
+            productList.innerHTML = "";
+
+            data.forEach(product => {
+                const li = document.createElement('li');
+                li.classList.add('product-item');
+        
+                li.innerHTML = `
+                    <strong>${product.name}</strong> - <span>${product.price.toLocaleString()} VND</span>
+                    <button class="edit-price-btn">Sửa giá</button>
+                    <button class="delete-btn">Xóa</button>
+                `;
+                productList.appendChild(li);
+                });
+            }
+            sortAscBtn.addEventListener('click', () => {
+            products.sort((a, b) => a.price - b.price);
+            renderProducts(products);
+        });
+
+        sortDescBtn.addEventListener('click', () => {
+            products.sort((a, b) => b.price - a.price);
+            renderProducts(products);
+        });
+        renderProducts(products);
+    </script>
+</body>
+</html>
