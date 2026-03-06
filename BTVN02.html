@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sản phẩm vào giỏ hàng</title>
+    <style>
+        .product {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            background-color: #fffaf0;
+        }
+        form {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f4f4f4;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Danh Sách Sản Phẩm Chợ Tết</h1>
+    <ul id="product-list">
+        </ul>
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm" required>
+        <input type="number" id="product-price" placeholder="Giá (VND)" required>
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+    <script>
+        const products = [
+            { id: 1, name: "Bánh Chưng", price: 150000 },
+            { id: 2, name: "Giò Lụa", price: 180000 },
+            { id: 3, name: "Cành Đào", price: 500000 },
+            { id: 4, name: "Mứt Tết", price: 120000 },
+            { id: 5, name: "Bao Lì Xì", price: 25000 },
+            { id: 6, name: "Dưa Hấu Tết", price: 80000 },
+        ];
+        const productList = document.getElementById('product-list');
+        const productForm = document.getElementById('product-form');
+        const nameInput = document.getElementById('product-name');
+        const priceInput = document.getElementById('product-price');
+
+        productForm.addEventListener('submit', function(event) {
+    
+        event.preventDefault();
+
+        const nameValue = nameInput.value.trim();
+        const priceValue = priceInput.value.trim();
+
+        if (nameValue === "" || priceValue === "") {
+            alert("Vui lòng nhập đầy đủ tên và giá sản phẩm!");
+            return;
+        }
+        const newProduct = {
+            id: Date.now(),
+            name: nameValue,
+            price: Number(priceValue)
+        };
+        const li = document.createElement('li');
+        li.classList.add('product-item');
+        li.innerHTML = `
+            <strong>${newProduct.name}</strong> - 
+            <span>${newProduct.price.toLocaleString()} VND</span>
+        `;
+        productList.appendChild(li);
+        nameInput.value = "";
+        priceInput.value = "";
+        nameInput.focus();
+    });
+    </script>
+</body>
+</html>
